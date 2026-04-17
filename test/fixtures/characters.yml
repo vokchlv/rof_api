@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  race: MyString
+  level: 1
+  stats: 
+  user: one
+  campaign: one
+
+two:
+  name: MyString
+  race: MyString
+  level: 1
+  stats: 
+  user: two
+  campaign: two

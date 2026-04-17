@@ -1,0 +1,24 @@
+# frozen_string_literal: true
+class CharactersController < ApplicationController
+  before_action :authorize_request
+
+  def index
+    render json: @current_user.characters
+  end
+
+  def create
+    @character = @current_user.characters.new(character_params)
+
+    if @character.save
+      render json: { character_name: @character.name }, status: :ok
+    else
+      render json: { error: @character.errors.full_messages }, status: :unprocessable_entity
+    end
+  end
+
+  private
+  def character_params
+    params.require(:character).permit(:name, :race)
+  end
+
+end
