@@ -10,6 +10,7 @@ Rails.application.routes.draw do
     post "/auth/register", to: "authentication#register"
     post "/auth/logout", to: "authentication#logout"
     post "/auth/refresh", to: "authentication#refresh"
+    get "/auth/check", to: "authentication#check_token"
 
     post "/character/create", to: "characters#create"
     get "/character/characters", to: "characters#index"

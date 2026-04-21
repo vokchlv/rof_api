@@ -61,23 +61,34 @@ class AuthenticationController < ApplicationController
 
   def refresh
     rt = RefreshToken.find_by(token: params[:refresh_token])
-
     if rt && rt.expires_at > Time.now
       rt.destroy
 
+      @user = User.find rt.user_id
       new_access_token = JsonWebToken.encode(user_id: rt.user_id)
-      new_refresh_token = rt.user_id.refresh_tokens.create!(
+      new_refresh_token = @user.refresh_tokens.create!(
         token: SecureRandom.hex(40),
         expires_at: 30.days.from_now
       )
 
       render json: {
+        headers: {
+          'status': "Success",
+          'Content-Type': "application/json; charset=UTF-8",
+          'Accept': "application/json"
+        },
         access_token: new_access_token,
-        refresh_token: new_refresh_token.token
-      }
+        refresh_token: new_refresh_token.token,
+        user_id: @user.id
+      }, status: :ok
     else
       render json: { error: "Session abgelaufen, bitte neu einloggen" }, status: :unauthorized
     end
+  end
+
+  def check_token
+    puts authorize_request
+    authorize_request
   end
 
   private
@@ -86,8 +97,4 @@ class AuthenticationController < ApplicationController
     params.require(:user).permit(:username, :email, :password)
   end
 
-
-  def generate_tokens(user_id: String)
-
-  end
 end
