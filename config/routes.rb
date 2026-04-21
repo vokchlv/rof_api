@@ -6,12 +6,13 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
   scope :api, defaults: { format: :json } do
-    post '/auth/login', to: 'authentication#login'
-    post '/auth/register', to: 'authentication#register'
-    post '/auth/refresh', to: 'authentication#refresh'
+    post "/auth/login", to: "authentication#login"
+    post "/auth/register", to: "authentication#register"
+    post "/auth/logout", to: "authentication#logout"
+    post "/auth/refresh", to: "authentication#refresh"
 
-    post '/character/create', to: 'characters#create'
-    get '/character/characters', to: 'characters#index'
+    post "/character/create", to: "characters#create"
+    get "/character/characters", to: "characters#index"
   end
 
 
