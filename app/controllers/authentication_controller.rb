@@ -87,7 +87,6 @@ class AuthenticationController < ApplicationController
   end
 
   def check_token
-    puts authorize_request
     authorize_request
   end
 

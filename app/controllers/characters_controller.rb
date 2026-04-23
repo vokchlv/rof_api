@@ -3,7 +3,7 @@ class CharactersController < ApplicationController
   before_action :authorize_request
 
   def index
-    render json: @current_user.characters
+    render json: @current_user.characters, status: :ok
   end
 
   def create
