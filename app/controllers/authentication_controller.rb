@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 class AuthenticationController < ApplicationController
   def login
     @user = User.find_by_email(params[:user][:email])
@@ -88,6 +89,7 @@ class AuthenticationController < ApplicationController
 
   def check_token
     authorize_request
+    render json: { status: "Authorized" }, status: :ok
   end
 
   private

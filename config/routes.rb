@@ -16,6 +16,7 @@ Rails.application.routes.draw do
 
     post "/characters/create", to: "characters#create"
     get "/characters/character", to: "characters#index"
+    get "/characters/species", to: "characters#species"
   end
 
 

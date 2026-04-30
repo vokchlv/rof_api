@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 class CharactersController < ApplicationController
   before_action :authorize_request
 
@@ -10,15 +11,29 @@ class CharactersController < ApplicationController
     @character = @current_user.characters.new(character_params)
 
     if @character.save
-      render json: { character_name: @character.name }, status: :ok
+      render json: {
+        name: @character.name,
+        details: {
+          species: @character.species,
+          level: @character.level,
+          stats: @character.stats
+        }
+      }, status: :ok
     else
       render json: { error: @character.errors.full_messages }, status: :unprocessable_entity
     end
   end
 
+  def species
+    render json: {
+      'species': %w[Elf Umi Graborks Zwerg Kobold Höhlenkobold Wyrm Dornwirbel-Wyrm Jurrae Riese
+      Zyklopen Oni Yeti Mykolit Geocira Deathreeve-Mykolit Kolossus Mensch Avena Haedian Divin Ferus]
+    }, status: :ok
+  end
+
   private
   def character_params
-    params.require(:character).permit(:name, :race)
+    params.require(:character).permit(:name, :species)
   end
 
 end

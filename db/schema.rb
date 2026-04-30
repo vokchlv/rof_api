@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_17_130720) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_29_124100) do
   create_table "campaign_members", force: :cascade do |t|
     t.integer "campaign_id", null: false
     t.datetime "created_at", null: false
@@ -36,7 +36,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_17_130720) do
     t.datetime "created_at", null: false
     t.integer "level", default: 1
     t.string "name"
-    t.string "race"
+    t.string "species"
     t.json "stats", default: ""
     t.datetime "updated_at", null: false
     t.integer "user_id", null: false
@@ -52,6 +52,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_17_130720) do
     t.integer "user_id", null: false
     t.index ["token"], name: "index_refresh_tokens_on_token"
     t.index ["user_id"], name: "index_refresh_tokens_on_user_id"
+  end
+
+  create_table "species", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "description"
+    t.string "title"
+    t.datetime "updated_at", null: false
   end
 
   create_table "users", force: :cascade do |t|
