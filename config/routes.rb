@@ -15,7 +15,8 @@ Rails.application.routes.draw do
     get "/users/data", to: "users#data"
 
     post "/characters/create", to: "characters#create"
-    get "/characters/character", to: "characters#index"
+    get "/characters/character/:name", to: "characters#get_character"
+    get "/characters", to: "characters#index"
     get "/characters/species", to: "characters#species"
   end
 

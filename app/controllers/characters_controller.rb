@@ -4,7 +4,7 @@ class CharactersController < ApplicationController
   before_action :authorize_request
 
   def index
-    render json: @current_user.characters, status: :ok
+    render json: @current_user&.characters, status: :ok
   end
 
   def create
@@ -13,14 +13,34 @@ class CharactersController < ApplicationController
     if @character.save
       render json: {
         name: @character.name,
-        details: {
+        details: [
           species: @character.species,
           level: @character.level,
           stats: @character.stats
-        }
+        ]
       }, status: :ok
     else
       render json: { error: @character.errors.full_messages }, status: :unprocessable_entity
+    end
+  end
+
+  def get_character
+    name = params.extract_value(:name)[0]
+    @character = @current_user&.characters&.find_by(name: name)
+    puts "#{@character.name} #{name}"
+    if @character.name == name
+      render json: {
+        name: @character.name,
+        details: [
+          species: @character.species,
+          level: @character.level,
+          stats: @character.stats
+        ]
+      }, status: :ok
+    else
+      render json: {
+        error: "Der Character existiert nicht."
+      }, status: :bad_request
     end
   end
 
